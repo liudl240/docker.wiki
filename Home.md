@@ -5,3 +5,6 @@
 ## docker
 * docker 
 > docker-compose 启动CONTAINER 后一直restart
+
+## 修改docker inspect IMAGES-ID文件
+* 修改docker 配置文件
