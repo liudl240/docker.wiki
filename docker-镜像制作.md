@@ -7,22 +7,33 @@
 ---
 ## dockerfile文件解析
 ```
-FROM ubuntu:15.04               #从ubuntu版本15.04的基础上开始构建
-COPY . /opt                     #添加当前目录中的所有文件(非.dockerignore提及的文件以及目录)到构建完成后的容器的/opt目录中
-RUN  yum -y install mariadb     #构建时候执行的命令 
-CMD  ["echo "1"],["/bin/bash"]  #容器启动默认运行的命令会给docker run -g 参数覆盖
-ENTRYPOINT ["echo "1"],["/bin/bash"] #容器启动默认运行的命令不会docker run -g 参数覆盖
-EXPOSE 25 110                   #需要外网暴露的端口
-ADD  <src>... <dest>            #往dcoker中加入文件，<dest>一定要为绝对路径,目录错误则使用/结尾
-ENV  <key> <value>              #ENV   TZ "Asia/Shanghai",例如修改时区，修改PATH  
-WORKDIR /path/to/workdir        #工作的目录，默认进入的目录
-VOLUME ["/mnt"]                 #挂载点，挂载本地的/mnt，到容器的/mnt上
-USER user：group                #以什么用户运行
+FROM ubuntu:15.04                      #从ubuntu版本15.04的基础上开始构建
+
+COPY . /opt                            #添加当前目录中的所有文件(非.dockerignore提及的文件以及目录)到构建完成后的容器的/opt目录中
+
+RUN  yum -y install mariadb            #构建时候执行的命令 
+
+CMD  ["echo "1"],["/bin/bash"]         #容器启动默认运行的命令会给docker run -g 参数覆盖
+
+ENTRYPOINT ["echo "1"],["/bin/bash"]   #容器启动默认运行的命令不会docker run -g 参数覆盖
+
+EXPOSE 25 110                          #需要外网暴露的端口
+
+ADD  <src>... <dest>                   #往dcoker中加入文件，<dest>一定要为绝对路径,目录错误则使用/结尾
+
+ENV  <key> <value>                     #ENV   TZ "Asia/Shanghai",例如修改时区，修改PATH  
+
+WORKDIR /path/to/workdir               #工作的目录，默认进入的目录
+
+VOLUME ["/mnt"]                        #挂载点，挂载本地的/mnt，到容器的/mnt上
+
+USER user：group                       #以什么用户运行
+
 MAINTAINER james.liu <ybooks240@gmail.com> #一些信息
 
 
 
-ONBUILD RUN yum -y install net-tools #别人用这个包构建的时候会执行
+ONBUILD RUN yum -y install net-tools   #别人用这个包构建的时候会执行
 
 
 ```
