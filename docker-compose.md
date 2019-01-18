@@ -5,9 +5,21 @@
 version 2|3                                        #docker-compose version 查看出来的，是2即是2，是3即写3，语法不一致
 services：                                         #多个容器
   web:
+    container_name:
     images:
     port:
       - "80:808"
+    depends_on：
+      - DB                                         #DB先启动再启动web
+    volumes:
+      - type: volume
+        source: mydata
+        target: /data
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "200k"
+        max-file: "10"
     network:
       -
   DB:
